@@ -8,9 +8,9 @@ find the same words.
 
 | Part | Arabic | Source |
 |---|---|---|
-| Author (short name, death year) | ابن قدامة (ت ٦٢٠هـ) | `shamela_get_citation`, `shamela_get_book` |
-| Title | المغني | same |
-| Volume and printed page | ج ٤ ص ١٢٠ / ٤/١٢٠ | the read result, `shamela_get_citation` |
+| Author (short name, death year) | الشاطبي (ت ٧٩٠هـ) | `shamela_get_citation`, `shamela_get_book` |
+| Title | الموافقات | same |
+| Volume and printed page | ج ٢ ص ٤٥ / ٢/٤٥ | the read result, `shamela_get_citation` |
 | Edition, editor, publisher | ط. …، تحقيق …، دار … | **only** if the tool returned it |
 | Link | the shamela.ws link | `shamela_get_citation` |
 
@@ -37,14 +37,18 @@ memory:
 - Cite the **printed** volume and page, never `page_id`. `page_id` is
   Shamela's internal running number; a reader holding the printed book cannot
   use it.
-- Arabic form: «المغني، لابن قدامة، ٤/١٢٠» or «ابن قدامة، المغني (٤/١٢٠)».
-  English form: "Ibn Qudāmah, al-Mughnī, 4:120" or "vol. 4, p. 120".
+- Arabic form: «الموافقات، للشاطبي، ٢/٤٥» or «الشاطبي، الموافقات (٢/٤٥)».
+  English form: "al-Shāṭibī, al-Muwāfaqāt, 2:45" or "vol. 2, p. 45".
+  (The numbers in this file show the form only; they are not real references.)
 - One-volume books: page only (ص ٤٥).
 - **Shamela's own numbering.** Some books are not tied to a printed edition;
-  their page numbers are Shamela's own. The tools flag this. Say so in the
-  reference («ترقيم الشاملة آليًّا») and include the link, so nobody hunts for
-  that page in a printed copy.
-- A passage spanning pages: ٤/١٢٠–١٢١.
+  their page numbers are Shamela's own. Say so in the reference («ترقيم
+  الشاملة آليًّا») and include the link, so nobody hunts for that page in a
+  printed copy, but **only when a tool result says so**. Without that note,
+  the volume and page belong to the edition Shamela digitised (often named in
+  the book title, e.g. «ط المنيرية», «ت التركي»); calling them Shamela's own
+  numbering would be a false claim about the source.
+- A passage spanning pages: ٢/٤٥–٤٦.
 
 ## Whose words: body, footnote, report
 
@@ -52,10 +56,10 @@ How you attribute matters as much as where.
 
 | Situation | Arabic wording | English wording |
 |---|---|---|
-| The author's own text (matn/body) | قال ابن قدامة في المغني (٤/١٢٠): «…» | Ibn Qudāmah writes in al-Mughnī (4:120): "…" |
-| An editor's footnote | قال محقق المغني في الحاشية (٤/١٢٠): «…» | The editor of al-Mughnī notes (4:120, n.): "…" |
-| A report of another scholar | نقل ابن قدامة عن الشافعي قوله: «…» (المغني ٤/١٢٠) | Ibn Qudāmah reports al-Shāfiʿī as saying: "…" (al-Mughnī 4:120) |
-| A position the author reports and rejects | ذكر ابن قدامة قولًا بـ… ثم ردّه | Ibn Qudāmah mentions the view that … and then rejects it |
+| The author's own text (matn/body) | قال الشاطبي في الموافقات (٢/٤٥): «…» | al-Shāṭibī writes in al-Muwāfaqāt (2:45): "…" |
+| An editor's footnote | قال محقق الموافقات في الحاشية (٢/٤٥): «…» | The editor of al-Muwāfaqāt notes (2:45, n.): "…" |
+| A report of another scholar | نقل الشاطبي عن القرافي قوله: «…» (الموافقات ٢/٤٥) | al-Shāṭibī reports al-Qarāfī as saying: "…" (al-Muwāfaqāt 2:45) |
+| A position the author reports and rejects | ذكر الشاطبي قولًا بـ… ثم ردّه | al-Shāṭibī mentions the view that … and then rejects it |
 | Your paraphrase | ومعنى كلامه أن… | In substance, he says that… |
 
 A footnote attributed to the author is a misattribution even if every word
@@ -81,14 +85,17 @@ When an answer cites several books, end with a list, one line per book, in the
 user's language, for example:
 
 > **المصادر**
-> - ابن قدامة، المغني، ٤/١٢٠ و٤/١٣٥.
-> - النووي، المجموع شرح المهذب، ٩/٢٤٠ (ترقيم الشاملة آليًّا).
+> - الشاطبي، الموافقات، ٢/٤٥ و٢/٥٠.
+> - ابن عبد البر، التمهيد، ٥/٣٢ (ترقيم الشاملة آليًّا).
 
 or
 
 > **Sources**
-> - Ibn Qudāmah, *al-Mughnī*, 4:120, 4:135.
-> - al-Nawawī, *al-Majmūʿ*, 9:240 (Shamela's own pagination).
+> - al-Shāṭibī, *al-Muwāfaqāt*, 2:45, 2:50.
+> - Ibn ʿAbd al-Barr, *al-Tamhīd*, 5:32 (Shamela's own pagination).
+
+The note in brackets is there only because, in this illustration, the tool
+said so for that book.
 
 Use the names and death years the tools return. If a death year is missing
 from the catalogue, leave it out rather than supplying one.

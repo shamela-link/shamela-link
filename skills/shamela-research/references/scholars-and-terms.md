@@ -41,7 +41,7 @@ step 3.
 ## Tracing a term or idea through the centuries
 
 Use this when the user asks how a concept was defined, when a term appears
-first, or how its meaning shifted (مثل: «تطور مصطلح الاستحسان»،
+first, or how its meaning shifted (مثل: «تطور مصطلح السنة عند المحدثين والفقهاء»،
 "how did 'maqasid' develop?").
 
 1. **Fix the wording.** The term as the books write it, its variants and

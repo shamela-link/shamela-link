@@ -40,6 +40,14 @@ switching tools):
 - `search_in` with `preserve` (the exact search always checks body and
   footnotes).
 
+Some versions of the server also refuse `any_of`/`none_of` together with
+`match: "phrase"` or `"near"`. If that call is refused, run the phrase search
+alone and check the other terms while reading the hits, or run the boolean
+search without `match`.
+
+In `shamela_read`, `around_phrase`, `body_part` and `services` work on one page
+at a time; leave out `count` when you use them.
+
 Parameters worth knowing:
 
 - `query`: up to five words. With `any_of`, `query` may be omitted.
@@ -157,7 +165,11 @@ tried. Do not conclude that the text, the opinion or the hadith does not exist.
     `{"query": "…", "type": "author", "match": "text"}` searches author
     biographies. Adding `scope`, `morphology`, `wildcards` or `offset` also
     switches to text mode, which needs `type` `book` or `author`.
-  - Latin spellings work (Ibn Taymiyyah); confirm the Arabic name returned.
+  - Latin spellings work (al-Shatibi); confirm the Arabic name returned.
+  - Search a title or a name alone. A title and an author's name in one query
+    may return nothing; to pick the right book among several with one title,
+    use text mode with `scope.author_ids`:
+    `{"query": "الموافقات", "type": "book", "scope": {"author_ids": [<id>]}}`.
 - **`shamela_get_book`** gives authors, category, type and the catalogue date
   (a dating year, not a composition year); `parts: true` adds the volumes with
   their first and last `page_id`, which is how you go from "vol. 3, p. 45" to a
@@ -176,11 +188,12 @@ tried. Do not conclude that the text, the opinion or the hadith does not exist.
 
 ## 7. Worked sequences
 
-**"Where does Ibn al-Qayyim discuss الحيل?"**
+**"Where does al-Shatibi discuss الحيل?"**
 
-1. `shamela_find` `{"query": "ابن قيم الجوزية", "type": "author"}` → author_id.
+1. `shamela_find` `{"query": "الشاطبي", "type": "author"}` → two candidates;
+   take the usuli (d. 790), not the reciter (d. 590).
 2. `shamela_search` `{"query": "الحيل", "scope": {"author_ids": [<id>]}}`.
-3. Many hits in إعلام الموقعين: `shamela_search_titles`
+3. Many hits in الموافقات: `shamela_search_titles`
    `{"query": "الحيل", "scope": {"book_ids": [<book>]}}` to find the section.
 4. `shamela_read` the chapter by `title_id`, quote, cite.
 
@@ -190,9 +203,9 @@ tried. Do not conclude that the text, the opinion or the hadith does not exist.
 2. `shamela_search` `{"query": "الأمور بمقاصدها", "match": "phrase", "scope": {"category_ids": [<id>]}}`.
 3. Read two or three of the earliest authors' pages; cite.
 
-**"Pages on riba that mention interest but not banks"**
+**"Pages on waqf that mention a mosque or a graveyard, but not sale"**
 
-`shamela_search` `{"query": "الربا", "any_of": ["الفائدة", "الفوائد"], "none_of": ["البنوك", "البنك"]}`.
+`shamela_search` `{"query": "الوقف", "any_of": ["المسجد", "المقبرة"], "none_of": ["البيع"]}`.
 
-**"Is this sentence really in vol. 4 of al-Mughni?"** → use
+**"Is this sentence really in vol. 2 of al-Muwafaqat?"** → use
 `shamela_verify_quote` (see the shamela-verify-attribution skill if loaded).

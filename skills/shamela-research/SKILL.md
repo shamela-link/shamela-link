@@ -1,6 +1,6 @@
 ---
 name: shamela-research
-description: "Research method for Maktabah al-Shamela (المكتبة الشاملة, about 8,500 Arabic books) through the Shamela Link tools (shamela_search, shamela_read, shamela_find and the rest): plan the search, widen or narrow it, read the page before quoting, cite by book, volume and page, and stay honest about what the library shows. Use it whenever those tools are connected and the user asks anything the Islamic books can answer, in Arabic or any language: a ruling, a scholar's words, a term, a book or author, a passage to find or read, a scholar's biography or the history of a term. Arabic requests look like «ابحث في الشاملة عن…», «ماذا قال العلماء في…», «أين قال ابن القيم…», «ما تعريف … عند الأصوليين», «اقرأ لي الصفحة», «ترجمة الإمام…», «وثّق لي هذا من كتب أهل العلم»; English ones like «find in Shamela», «what do the classical books say about…». For madhhab comparison, hadith takhrij, checking a quotation, or comparing tafsirs, the matching shamela-* skill adds the workflow, and this one still applies."
+description: "Research method for Maktabah al-Shamela (المكتبة الشاملة, about 8,500 Arabic books) through the Shamela Link tools (shamela_search, shamela_read, shamela_find and the rest): plan the search, widen or narrow it, read the page before quoting, cite by book, volume and page, and stay honest about what the library shows. Use it whenever those tools are connected and the user asks anything the Islamic books can answer, in Arabic or any language: a ruling, a scholar's words, a term, a book or author, a passage to find or read, a scholar's biography or the history of a term. Arabic requests look like «ابحث في الشاملة عن…», «ماذا قال العلماء في…», «أين تكلم الشاطبي عن…», «ما معنى مصطلح … عند الفقهاء», «اقرأ لي الصفحة», «ترجمة الإمام…», «وثّق لي هذا من كتب أهل العلم»; English ones like «find in Shamela», «what do the classical books say about…». For madhhab comparison, hadith takhrij, checking a quotation, or comparing tafsirs, the matching shamela-* skill adds the workflow, and this one still applies."
 ---
 
 # Researching in al-Maktaba al-Shamela
@@ -68,9 +68,13 @@ opposite mistake is easy and common.
    author's text) and footnotes (الحاشية, usually the modern editor/muhaqqiq).
    A ruling, a hadith grading or a consensus claim in a footnote belongs to the
    editor. Say «قال المحقق في الحاشية», never «قال المؤلف».
-4. **A report is not the source.** When book A says «قال الشافعي: …», you have
-   found A's report of al-Shafi'i, not al-Shafi'i's text. Cite it as a report
-   (نقلًا عن) and look for the original if it matters.
+4. **A report is not the source.** When book A says «قال الأوزاعي: …», you have
+   found A's report of al-Awza'i, not al-Awza'i's own text. Cite it as a report
+   (نقلًا عن) and look for the original if it matters. The same holds for a
+   doctrine that belongs to one school and is criticised by others (for
+   example عمل أهل المدينة, a Maliki source of law): quote it first from that
+   school's own books, and give its critics' accounts second, labelled as
+   their reports.
 5. **No fatwa, no hadith grading on your own authority.** Present what scholars
    said, attributed, with their evidence. For a personal ruling (my situation,
    my money, my marriage) present the positions and say the user should take
@@ -93,14 +97,18 @@ opposite mistake is easy and common.
 
 - **Answer in the user's language.** An Arabic question gets an Arabic answer;
   an English or Urdu or Indonesian question gets an answer in that language.
+  This covers the whole answer: headings, table headers, verdicts, notes and
+  the sources list. Arabic tool output and Arabic examples in a skill pull
+  answers towards Arabic; resist that. Only the quotations themselves stay
+  Arabic.
 - **Quotations stay in Arabic, as the tool returned them.** For a reader who
   does not read Arabic, give the Arabic first and your translation after it,
   marked as a translation. The Arabic is the evidence; the translation is your
   help.
 - **Search in Arabic.** The index is Arabic. Translate the user's terms into
-  the words the books use before searching (zakat → الزكاة, "wiping over
-  leather socks" → المسح على الخفين). `shamela_find` also accepts Latin spellings of
-  names (Ibn Qudamah), but confirm the Arabic name it returns.
+  the words the books use before searching (zakat → الزكاة, "the prayer
+  in battle" → صلاة الخوف). `shamela_find` also accepts Latin spellings of
+  names (al-Shatibi), but confirm the Arabic name it returns.
   For non-Arabic users, read `references/english-gateway.md`.
 - Keep the technical vocabulary (matn, hashiya, isnad, takhrij, madhhab) in its
   Arabic form on first use; readers of this material know these words.
@@ -113,7 +121,7 @@ the order matters: finding before reading, reading before quoting.
 ### Step 1 — Pin the question
 
 Decide what the user is really asking and how the books name it. Scholars title
-a question with a fixed term (بيع العينة, المسح على الخفين, الاستحسان); a
+a question with a fixed term (بيع العينة, صلاة الخوف, سد الذرائع); a
 description of it ("selling and buying back") will miss most pages. Think of the
 term, its synonyms across schools and centuries, and the discipline (category)
 where it lives. If the question is ambiguous in a way that changes the search,
@@ -121,11 +129,15 @@ ask one short clarifying question; otherwise state your reading of it and go.
 
 ### Step 2 — Choose where to look
 
-- **A named book or author** → `shamela_find` with `{"query": "المغني", "type": "book"}`
-  or `{"query": "ابن قدامة", "type": "author"}`. Several books share titles
-  (there are many «شرح», «حاشية» and «المختصر»); check the author before using
-  the id. Then `shamela_get_book` (`parts: true` for volumes) or
-  `shamela_get_author` if you need details.
+- **A named book or author** → `shamela_find` with `{"query": "الموافقات", "type": "book"}`
+  or `{"query": "الشاطبي", "type": "author"}`. Search the title or the name
+  alone: a title and an author's name in one query may find nothing. Several
+  books share titles and several scholars share names (that query returns two
+  Shatibis, the reciter d. 590 and the usuli d. 790); check the author and
+  death year before using an id. To pin a title to one author, use text mode:
+  `{"query": "الموافقات", "type": "book", "scope": {"author_ids": [<id>]}}`.
+  Then `shamela_get_book` (`parts: true` for volumes) or `shamela_get_author`
+  if you need details.
 - **A discipline** → narrow with `scope.category_ids` (get ids from
   `shamela_list_categories`; tafsir alone spans three categories) or, for fiqh,
   `scope.madhhab`. To see which books a category holds, `shamela_list_books`
@@ -144,20 +156,25 @@ detail is in `references/search-guide.md`.
 |---|---|
 | Topic words, in any order on a page | `shamela_search` `{"query": "الاستصناع"}` |
 | A term of art, a quoted or fixed wording | `shamela_search` `{"query": "بيع الاستصناع", "match": "phrase"}` |
-| Words close together, order free | `shamela_search` `{"query": "الخف مسح", "match": "near", "distance": 5}` |
+| Words close together, order free | `shamela_search` `{"query": "الصلاة الوسطى العصر", "match": "near", "distance": 5}` |
 | Every form of a root | `shamela_search` `{"query": "صبر", "morphology": true}` |
-| One of several words; exclusions the user asked for | `shamela_search` `{"query": "الربا", "any_of": ["الفائدة"], "none_of": ["البنوك"]}` |
+| One of several words; exclusions the user asked for | `shamela_search` `{"query": "الوقف", "any_of": ["المسجد", "المقبرة"], "none_of": ["البيع"]}` |
 | Exact vowelling, hamza or digits | `shamela_search` `{"query": "عِلْم", "preserve": ["diacritics"]}` |
 | A chapter heading | `shamela_search_titles` `{"query": "صلاة الكسوف"}` |
+| The definition of a term (حد القياس، تعريف العلة) | `shamela_search_titles` `{"query": "تعريف القياس", "scope": {"category_ids": [<usul>]}}`, then `shamela_read` `{"book_id": …, "title_id": …, "count": 2}`: books define a term at the head of its own chapter |
 | How much a topic has, school by school | `shamela_research_scope` `{"term": "بيع الاستصناع"}` |
 | How one root word spreads by century and field (no snippets) | `shamela_search` `{"query": "صبر", "morphology": true, "coverage_only": true}` |
 | Books of a category or of a century | `shamela_list_books` `{"category_id": …}` or `{"died_from": 401, "died_to": 500}` |
 | Who said a sentence | `shamela_verify_quote` `{"quotes": [{"quote": "…"}]}` |
-| An ayah | `shamela_quran` `{"query": "…"}` or `{"surah": 2, "aya": 255}` |
+| An ayah | `shamela_quran` `{"query": "…"}` or `{"surah": 24, "aya": 35}` |
 | A hadith by its wording | `shamela_hadith` `{"query": "…"}` |
 
 Queries take up to five Arabic words. Use the distinctive words, not the common
 ones: every word must occur on the same page.
+
+Some combinations are refused (for example `morphology` with a phrase search).
+The error names the conflict: drop one part and retry, or run two simpler
+searches, rather than switching to a different tool.
 
 ### Step 4 — Widen or narrow
 
@@ -180,6 +197,12 @@ track of what you tried so you can report it:
 Then, and only then, report "not found in the books searched", with what you
 searched.
 
+**Inside one named book**, do not let the ladder eat the budget. Start with the
+bare term, one word in the plain all-words search with `scope.book_ids`, and
+page through the hits; a single book rarely has more than a few dozen. After
+two misses with longer wordings, open the book's table of contents
+(`shamela_get_toc`) and go to the chapter instead of searching again.
+
 **Too much came back.** Add a distinctive word, switch to `match: "phrase"`,
 restrict `scope` (category, madhhab, period, specific `book_ids`), restrict
 `search_in` to `["body"]` to skip editors' footnotes. Keep `none_of` for
@@ -194,13 +217,17 @@ A search hit is a snippet, not a source. Open the page before you quote or
 summarise it:
 
 - One page: `shamela_read` `{"book_id": 1234, "page_id": 5678}`. To get only
-  the passage around the hit, add `"around_phrase": "<the words you matched>"`.
+  the passage around the hit, add `"around_phrase": "<the words you matched>"`
+  (single pages only, not with `count`). If the excerpt starts with «قال»،
+  «ثم قال»، «وقيل», or a pronoun whose speaker is outside it, read the whole
+  page before attributing the words. If the phrase is not found, you may get
+  the whole page or a notice; search the page for another spelling of it.
 - A long page is split into parts of about 4,000 characters: read on with
   `body_part: 2`, `3`, …
 - The argument continues: `shamela_read` with `page_id` and `count` (up to 20
   consecutive pages).
-- The user gives a printed reference ("vol. 4, p. 120"): `shamela_read`
-  `{"book_id": …, "printed_page": 120, "part": 4}` (omit `part` for a
+- The user gives a printed reference ("vol. 2, p. 45"): `shamela_read`
+  `{"book_id": …, "printed_page": 45, "part": 2}` (omit `part` for a
   one-volume book). Check that the page you get is the one meant.
 - A whole chapter: find its `title_id` with `shamela_get_toc` or
   `shamela_search_titles`, then `shamela_read` `{"book_id": …, "title_id": …}`.
@@ -225,9 +252,12 @@ open. Use `shamela_get_citation`, batching up to 20 references in one call:
 ```
 
 Styles: `shamela` (Shamela's own copy format, the default, can include the
-quoted `text`), `short`, `full`. Cite volume and printed page (ج ٤ ص ١٢٠), not
-`page_id`. When the tool says a book's numbering is Shamela's own (not a printed
-edition), say so and give the page link it returns. More conventions, in
+quoted `text`), `short`, `full`. Cite volume and page (ج ٢ ص ٤٥), not
+`page_id`. Some books carry page numbers of Shamela's own instead of a printed
+edition's; say so **only when a tool result says so**, and then give the page
+link it returns. Otherwise the volume and page are the edition's that Shamela
+digitised (often named in the book title, e.g. «ط المنيرية»), and calling them
+"Shamela's numbering" would be a false claim. More conventions, in
 Arabic and English, are in `references/citation.md`.
 
 ### Step 7 — Answer
@@ -256,6 +286,12 @@ for that conversation, not a substitute for it.
 - **The user asks what the tools can do**: `shamela_guide`.
 - **Results in JSON or markdown**: markdown (the default) is easier to read and
   cheaper; ask for `response_format: "json"` only when you need exact fields.
+- **When the conversation budget is tight** (many calls already made, long
+  results): keep reading before quoting and keep the citations; drop breadth
+  first (fewer books, fewer search variants) and say in the answer what you did
+  not cover. `shamela_get_citation` can be skipped only when every read result
+  you quote already shows volume and page; say that the references come from
+  the read headers.
 - **Batch where you can**: `shamela_verify_quote` takes up to 10 quotations,
   `shamela_get_citation` up to 20 references, `shamela_quran` up to 20 ayat in
   one call.

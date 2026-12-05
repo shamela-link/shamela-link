@@ -26,34 +26,34 @@ sources say.
 
 ## Names
 
-`shamela_find` accepts Latin spellings ("Ibn Taymiyyah", "Nawawi") and returns
+`shamela_find` accepts Latin spellings ("Shatibi", "Mawardi") and returns
 the Arabic catalogue name. Always confirm it, because transliteration is
 ambiguous: "al-Razi" can be Fakhr al-Din al-Razi (d. 606) or Abu Bakr al-Razi
-the physician (d. 313) or Abu Hatim al-Razi (d. 277); "Ibn Kathir" can be the
-mufassir (d. 774) or the Qur'an reciter (d. 120).
+the physician (d. 313) or Abu Hatim al-Razi (d. 277); "al-Shatibi" can be the
+usuli (d. 790) or the reciter (d. 590).
 
 Common forms:
 
 | Latin | Arabic |
 |---|---|
-| Ibn Qudamah | ابن قدامة |
-| Ibn Taymiyyah | ابن تيمية |
-| Ibn al-Qayyim | ابن قيم الجوزية |
-| al-Nawawi | النووي |
+| al-Mawardi | الماوردي |
+| Ibn Rajab | ابن رجب الحنبلي |
+| al-Shatibi | الشاطبي |
+| al-Kasani | الكاساني |
 | Ibn Hajar (al-Asqalani) | ابن حجر العسقلاني |
 | Ibn Hajar al-Haytami | ابن حجر الهيتمي |
-| al-Shafi'i | الشافعي |
+| Ibn Hazm | ابن حزم |
 | Abu Hanifah | أبو حنيفة |
 | Malik | مالك بن أنس |
 | Ahmad ibn Hanbal | أحمد بن حنبل |
-| al-Tabari | الطبري |
-| al-Qurtubi | القرطبي |
-| al-Ghazali | الغزالي |
+| al-Baghawi | البغوي |
+| al-Suyuti | السيوطي |
+| al-Juwayni | الجويني |
 | Ibn Rushd | ابن رشد |
 
-When a user gives a book title in English ("The Revival of the Religious
-Sciences"), find the Arabic title (إحياء علوم الدين) and confirm the id with
-`shamela_find`.
+When a user gives a book title in English ("The Reconciliation of the
+Fundamentals of Islamic Law"), find the Arabic title (الموافقات) and confirm the
+id with `shamela_find`.
 
 ## A short glossary
 
@@ -65,11 +65,11 @@ term the books use; it is not a set of definitions.
 | English | Arabic search term |
 |---|---|
 | ritual purity / ablution / dry ablution | الطهارة / الوضوء / التيمم |
-| wiping over leather socks | المسح على الخفين |
+| the prayer in battle | صلاة الخوف |
 | combining prayers | الجمع بين الصلاتين |
 | shortening prayer when travelling | قصر الصلاة |
 | obligatory charity / charity of fast-breaking | الزكاة / زكاة الفطر |
-| sale / usury / manufacturing contract | البيع / الربا / الاستصناع |
+| sale / manufacturing contract | البيع / الاستصناع |
 | deferred-payment resale trick | بيع العينة |
 | partnership / profit-sharing | الشركة / المضاربة |
 | endowment | الوقف |
@@ -84,7 +84,6 @@ term the books use; it is not a set of definitions.
 | English | Arabic |
 |---|---|
 | consensus / analogy | الإجماع / القياس |
-| juristic preference | الاستحسان |
 | public interest | المصلحة المرسلة |
 | blocking the means | سد الذرائع |
 | custom | العرف |
