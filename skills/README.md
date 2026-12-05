@@ -73,6 +73,3 @@ connected first.
 
 3. **Inside the Shamela Link plugin**: each platform's plugin bundles the
    connector and these skills, so installing it installs them too.
-
-To build the ZIPs from this repository: `node scripts/build-skills-zip.mjs`
-(writes `dist/`).
