@@ -7,7 +7,6 @@
 - **الموقع وطريقة الربط والاستخدام:** [shamela.link](https://shamela.link)
 - **المهارات** (منهج البحث الذي يتبعه المساعد): [`skills/`](skills/)
 - **حزمة Claude Code** (الموصِّل والمهارات معًا): `/plugin install shamela-link --marketplace shamela-link/shamela-link`
-- **الإضافة المحلية لتطبيق كلود** (تقرأ المكتبة من جهازك): [أحدث إصدار](https://github.com/shamela-link/shamela-link/releases/latest) · [دليل التثبيت](https://shamela-link.github.io/shamela-link/)
 - **الإبلاغ عن مشكلة أو اقتراح:** [صفحة المشكلات](https://github.com/shamela-link/shamela-link/issues)
 
 ## English
@@ -17,8 +16,17 @@
 - **Website, how to connect and how to use it:** [shamela.link](https://shamela.link)
 - **Skills** (the research method the assistant follows): [`skills/`](skills/)
 - **Claude Code plugin** (the connector and the skills together): `/plugin install shamela-link --marketplace shamela-link/shamela-link`
-- **Local extension for the Claude desktop app** (reads the library on your own computer): [latest release](https://github.com/shamela-link/shamela-link/releases/latest) · [install guide](https://shamela-link.github.io/shamela-link/)
 - **Report a problem or suggest something:** [Issues](https://github.com/shamela-link/shamela-link/issues)
+
+## الكتب · The books
+
+**وصلة الشاملة** مشروع مستقل غير رسمي. لا تصنعه المكتبة الشاملة (shamela.ws) ولا تديره، وهي على علمٍ به وموافقةٍ غير رسمية عليه.
+
+والنصوص هي الكتب التي تنشرها المكتبة الشاملة مجانًا. وهي لا تدّعي ملكيتها، ولا ندّعيها نحن. من نحو ٨٬٦٠٠ كتاب: ٤٬٨٠٠ لمؤلفين تُوفّوا قبل سنة ١٩٥٦م (منها ٤٬٥٦٠ قبل ١٨٨٣م) وهي في الملك العام، ونحو ١٬٣٧٠ لمؤلفين تُوفّوا سنة ١٩٥٦م أو بعدها، والباقي لا تاريخ مسجَّلًا له. ومن كان له حقٌّ في كتابٍ وأراد رفعه فليكتب إلينا من [صفحة التواصل](https://shamela.link/contact).
+
+**Shamela Link** is an independent, unofficial project. It is not made or run by Maktabah al-Shamela (shamela.ws), which knows of the project and has informally agreed to it.
+
+The texts are the books that Maktabah al-Shamela publishes free of charge. It claims no ownership of them, and neither do we. Of about 8,600 books, 4,800 are by authors who died before 1956 (4,560 of them before 1883) and are in the public domain; about 1,370 are by authors who died in 1956 or later; the rest have no recorded date. A rights holder who wants a work removed can write to us through the [contact page](https://shamela.link/en/contact).
 
 ## الترخيص · Licence
 

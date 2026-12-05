@@ -1,8 +1,8 @@
 {
   "name": "shamela-link",
-  "displayName": "Shamela Link",
-  "version": "1.4.0",
-  "description": "Shamela Link (وصلة الشاملة): research in Maktabah al-Shamela (المكتبة الشاملة), the library of Arabic Islamic books. Full-text search, reading, Qur'an with tafsir, hadith with its sources, and quote verification, plus research-method skills. Every answer is cited by book, volume and page.",
+  "displayName": "Shamela Link (Unofficial)",
+  "version": "1.4.1",
+  "description": "Shamela Link (وصلة الشاملة): research in Maktabah al-Shamela (المكتبة الشاملة), the library of Arabic Islamic books. Full-text search, reading, Qur'an with tafsir, hadith with its sources, and quote verification, plus research-method skills. Every answer is cited by book, volume and page. An independent, unofficial project, not affiliated with shamela.ws.",
   "author": {
     "name": "Shamela Link",
     "url": "https://shamela.link"
