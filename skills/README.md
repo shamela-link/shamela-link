@@ -7,8 +7,7 @@
 والجزء والصفحة، ويلتزم الأمانة: لا ينسب نصًّا إلا مما أعادته الأدوات، ولا يُفتي
 ولا يحكم على حديثٍ من عنده، ويفرّق بين كلام المؤلف وحاشية المحقق.
 
-وهي تعمل مع أدوات **وصلة الشاملة** (الموصِّل البعيد `https://shamela.link/mcp`)
-أو مع **الإضافة المحلية**؛ فلا بد من تفعيل أحدهما أولًا.
+وهي تعمل مع أدوات **وصلة الشاملة**.
 
 | المهارة | عملها |
 |---|---|
@@ -44,9 +43,7 @@ book, volume and page, and stay honest: no text attributed without a tool
 result, no fatwas or hadith gradings of its own, and the editor's footnote
 kept apart from the author's words.
 
-They work with the **Shamela Link** tools (the remote connector
-`https://shamela.link/mcp`) or the **local extension**; one of them must be
-connected first.
+They work with the **Shamela Link** tools.
 
 | Skill | What it does |
 |---|---|
