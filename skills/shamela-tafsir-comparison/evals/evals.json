@@ -1,0 +1,23 @@
+{
+  "skill_name": "shamela-tafsir-comparison",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "ماذا قال المفسرون في قوله تعالى «إنما يخشى الله من عباده العلماء»؟ قارن بين الطبري وابن كثير والقرطبي.",
+      "expected_output": "Answers in Arabic. Identifies the ayah with shamela_quran (query), gets its aya_id, resolves the three tafsirs with shamela_find, fetches their commentaries with shamela_tafsir and book_ids, reads on with shamela_read where the commentary continues, and presents the ayah in 'uthmani script, a summary, one paragraph per mufassir with a short verbatim quotation and volume/page citation, and a comparison of agreement and difference (including al-Tabari's tarjih in his words). Notes any tafsir that could not be placed without calling it silent.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "What do the classical commentators say about Ayat al-Kursi (2:255)? Give me a balanced selection.",
+      "expected_output": "Answers in English. Fetches 2:255 with shamela_quran (surah 2, aya 255), checks coverage with shamela_tafsir list_only, chooses a varied set (e.g. transmitted, rulings/language, theological, concise) from the books that place the ayah and says why, fetches texts with shamela_tafsir, and presents each commentator's view with Arabic quotations followed by labelled translations and references. States that a Qur'an translation is a translation of meanings and does not add its own tafsir.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "ما سبب نزول قوله تعالى «عبس وتولى» وما أقوال المفسرين فيه؟",
+      "expected_output": "Answers in Arabic. Locates the ayah (80:1) with shamela_quran, fetches several tafsirs with shamela_tafsir, reports the asbab al-nuzul as the mufassirun narrate them, quoting the reports and any grading the mufassir himself gives (attributed), without grading the reports itself, and cites each source with volume/page.",
+      "files": []
+    }
+  ]
+}
