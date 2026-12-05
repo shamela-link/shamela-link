@@ -1,7 +1,8 @@
 {
   "name": "shamela-link",
+  "displayName": "Shamela Link",
   "version": "1.4.0",
-  "description": "Research in Maktabah al-Shamela, the library of Arabic Islamic books: full-text search, reading, Qur'an with tafsir, hadith with its sources, and quote verification, plus research-method skills. Every answer is cited by book, volume and page.",
+  "description": "Shamela Link (وصلة الشاملة): research in Maktabah al-Shamela (المكتبة الشاملة), the library of Arabic Islamic books. Full-text search, reading, Qur'an with tafsir, hadith with its sources, and quote verification, plus research-method skills. Every answer is cited by book, volume and page.",
   "author": {
     "name": "Shamela Link",
     "url": "https://shamela.link"
@@ -9,7 +10,22 @@
   "homepage": "https://shamela.link",
   "repository": "https://github.com/shamela-link/shamela-link",
   "license": "PolyForm-Strict-1.0.0",
-  "keywords": ["shamela", "arabic", "islamic-studies", "fiqh", "hadith", "tafsir", "quran", "research", "citations"],
+  "keywords": [
+    "shamela",
+    "shamela-link",
+    "al-maktaba-al-shamela",
+    "الشاملة",
+    "المكتبة الشاملة",
+    "وصلة الشاملة",
+    "arabic",
+    "islamic-studies",
+    "fiqh",
+    "hadith",
+    "tafsir",
+    "quran",
+    "research",
+    "citations"
+  ],
   "icon": "./assets/icon.png",
   "documentationUrl": "https://shamela.link/en/guide",
   "supportUrl": "https://shamela.link/en/contact",

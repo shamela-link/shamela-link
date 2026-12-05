@@ -1,6 +1,6 @@
 {
   "name": "shamela-link",
-  "description": "Shamela Link: research in Maktabah al-Shamela from your assistant.",
+  "description": "Shamela Link (وصلة الشاملة): research in Maktabah al-Shamela (المكتبة الشاملة) from your assistant.",
   "owner": {
     "name": "Shamela Link",
     "url": "https://shamela.link"
@@ -9,7 +9,21 @@
     {
       "name": "shamela-link",
       "source": "./",
-      "description": "Research in Maktabah al-Shamela from your assistant: the Shamela Link connector and its research-method skills."
+      "description": "Research in Maktabah al-Shamela (المكتبة الشاملة) from your assistant: the Shamela Link connector and its research-method skills.",
+      "category": "research",
+      "tags": [
+        "shamela",
+        "shamela-link",
+        "الشاملة",
+        "المكتبة الشاملة",
+        "وصلة الشاملة",
+        "arabic",
+        "islamic-studies",
+        "quran",
+        "hadith",
+        "tafsir",
+        "fiqh"
+      ]
     }
   ]
 }
