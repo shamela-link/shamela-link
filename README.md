@@ -20,6 +20,6 @@
 
 ## الترخيص · Licence
 
-[PolyForm Strict 1.0.0](LICENSE): الاستعمال غير التجاري مسموح، ولا يُسمح بإعادة التوزيع ولا بالتعديل. والإصدارات حتى v1.3.0 باقية على رخصة MIT.
+[PolyForm Strict 1.0.0](LICENSE): الاستعمال غير التجاري مسموح، ولا يُسمح بإعادة التوزيع ولا بالتعديل.
 
-[PolyForm Strict 1.0.0](LICENSE): free to use for noncommercial purposes; no redistribution and no modified versions. Releases up to v1.3.0 remain under the MIT License.
+[PolyForm Strict 1.0.0](LICENSE): free to use for noncommercial purposes; no redistribution and no modified versions.
