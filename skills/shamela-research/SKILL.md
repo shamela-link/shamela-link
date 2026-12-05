@@ -1,6 +1,7 @@
 ---
 name: shamela-research
 description: "Research method for Maktabah al-Shamela (المكتبة الشاملة, about 8,500 Arabic books) through the Shamela Link tools (shamela_search, shamela_read, shamela_find and the rest): plan the search, widen or narrow it, read the page before quoting, cite by book, volume and page, and stay honest about what the library shows. Use it whenever those tools are connected and the user asks anything the Islamic books can answer, in Arabic or any language: a ruling, a scholar's words, a term, a book or author, a passage to find or read, a scholar's biography or the history of a term. Arabic requests look like «ابحث في الشاملة عن…», «ماذا قال العلماء في…», «أين تكلم الشاطبي عن…», «ما معنى مصطلح … عند الفقهاء», «اقرأ لي الصفحة», «ترجمة الإمام…», «وثّق لي هذا من كتب أهل العلم»; English ones like «find in Shamela», «what do the classical books say about…». For madhhab comparison, hadith takhrij, checking a quotation, or comparing tafsirs, the matching shamela-* skill adds the workflow, and this one still applies."
+license: PolyForm-Strict-1.0.0
 ---
 
 # Researching in al-Maktaba al-Shamela

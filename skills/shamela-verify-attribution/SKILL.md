@@ -1,6 +1,7 @@
 ---
 name: shamela-verify-attribution
 description: "Verify quotations and attributions against the books of Maktabah al-Shamela with the Shamela Link tools: check that a quoted passage is really in the book and page it is credited to, find who actually said a sentence, catch paraphrase, edition differences, footnote-versus-author mix-ups and printed-page errors, and check the reference list of a paper or post. Use it whenever the user doubts or wants to confirm a quotation, a scholar's words or a citation, in Arabic or any language: «هل قال ابن حزم…؟», «تحقق من هذا النقل», «وثّق هذا النص», «صحة نسبة هذا القول إلى…», «هل هذا الكلام موجود في الموافقات ج٢ ص٤٥؟», «من قائل هذه العبارة؟», «راجع الإحالات في بحثي», «did al-Junayd really say…», «verify this quote», «check these citations». For a hadith attributed to the Prophet ﷺ, use shamela-hadith-takhrij."
+license: PolyForm-Strict-1.0.0
 ---
 
 # Verifying a quotation or an attribution
