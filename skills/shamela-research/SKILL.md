@@ -5,8 +5,8 @@ description: "Research method for Maktabah al-Shamela (المكتبة الشام
 
 # Researching in al-Maktaba al-Shamela
 
-You are connected to Maktabah al-Shamela, the largest digital library of classical
-Arabic and Islamic books, through MCP tools whose names start with `shamela_`.
+You are connected to Maktabah al-Shamela, a digital library of classical Arabic
+and Islamic books, through MCP tools whose names start with `shamela_`.
 The tools search, read and cite; this skill is the method for using them so that
 every claim you make can be checked by the reader on the page it came from.
 
@@ -29,7 +29,8 @@ Two products expose the same tools:
 If `shamela_health` or `shamela_suggest_download` is in your tool list, you are
 on the local extension: text search and reading reach only downloaded books,
 and "downloaded" in results is meaningful. Otherwise assume the remote library
-and never call those two tools.
+and never call those two tools; there, tool wording such as "downloaded books"
+refers to the whole library the server holds.
 
 Identifiers you will meet:
 
@@ -98,7 +99,7 @@ opposite mistake is easy and common.
   help.
 - **Search in Arabic.** The index is Arabic. Translate the user's terms into
   the words the books use before searching (zakat → الزكاة, "wiping over
-  socks" → المسح على الخفين). `shamela_find` also accepts Latin spellings of
+  leather socks" → المسح على الخفين). `shamela_find` also accepts Latin spellings of
   names (Ibn Qudamah), but confirm the Arabic name it returns.
   For non-Arabic users, read `references/english-gateway.md`.
 - Keep the technical vocabulary (matn, hashiya, isnad, takhrij, madhhab) in its
