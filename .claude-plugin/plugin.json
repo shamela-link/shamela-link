@@ -26,7 +26,7 @@
     "research",
     "citations"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://shamela.link/en/guide",
   "supportUrl": "https://shamela.link/en/contact",
   "privacyPolicyUrl": "https://shamela.link/en/privacy",
