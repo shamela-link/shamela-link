@@ -1,0 +1,15 @@
+{
+  "name": "shamela-link",
+  "description": "Shamela Link: research in Maktabah al-Shamela from your assistant.",
+  "owner": {
+    "name": "Shamela Link",
+    "url": "https://shamela.link"
+  },
+  "plugins": [
+    {
+      "name": "shamela-link",
+      "source": "./",
+      "description": "Research in Maktabah al-Shamela from your assistant: the Shamela Link connector and its research-method skills."
+    }
+  ]
+}

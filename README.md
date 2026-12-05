@@ -6,6 +6,7 @@
 
 - **الموقع وطريقة الربط والاستخدام:** [shamela.link](https://shamela.link)
 - **المهارات** (منهج البحث الذي يتبعه المساعد): [`skills/`](skills/)
+- **حزمة Claude Code** (الموصِّل والمهارات معًا): `/plugin install shamela-link --marketplace shamela-link/shamela-link`
 - **الإضافة المحلية لتطبيق كلود** (تقرأ المكتبة من جهازك): [أحدث إصدار](https://github.com/shamela-link/shamela-link/releases/latest) · [دليل التثبيت](https://shamela-link.github.io/shamela-link/)
 - **الإبلاغ عن مشكلة أو اقتراح:** [صفحة المشكلات](https://github.com/shamela-link/shamela-link/issues)
 
@@ -15,6 +16,7 @@
 
 - **Website, how to connect and how to use it:** [shamela.link](https://shamela.link)
 - **Skills** (the research method the assistant follows): [`skills/`](skills/)
+- **Claude Code plugin** (the connector and the skills together): `/plugin install shamela-link --marketplace shamela-link/shamela-link`
 - **Local extension for the Claude desktop app** (reads the library on your own computer): [latest release](https://github.com/shamela-link/shamela-link/releases/latest) · [install guide](https://shamela-link.github.io/shamela-link/)
 - **Report a problem or suggest something:** [Issues](https://github.com/shamela-link/shamela-link/issues)
 
