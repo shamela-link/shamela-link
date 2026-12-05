@@ -28,18 +28,21 @@ assistant made up spreads quickly and is hard to correct. So:
   from the rijal books, quoted.
 - **"Not found" is about the books searched**, never proof that a hadith does
   not exist or is fabricated. Only a named scholar's verdict says that.
-- Answer in the user's language; quote the Arabic exactly as returned
-  (translation after it, labelled, for non-Arabic readers). Write ﷺ or (صلى
+- **The whole answer in the user's language**: headings, the takhrij
+  paragraph, notes. Quote the Arabic exactly as returned (translation after
+  it, labelled, for non-Arabic readers); the Arabic examples below are not a
+  reason to answer in Arabic. Write ﷺ or (صلى
   الله عليه وسلم) as the user does.
 
 ## Workflow
 
 ### 1. Choose the wording to search
 
-Riwayat differ, and the search requires every word on one page, so search a
-**short, distinctive fragment** (three to five words) rather than the whole
-hadith: «إنما الأعمال بالنيات», «الدين النصيحة», «لا ضرر ولا ضرار». Drop
-words that vary between narrations (قال، إن، رسول الله).
+Riwayat differ, and the search requires every word on one page (at most five
+words; extra words are dropped), so search a **short, distinctive fragment**
+rather than the whole hadith: «إنما الأعمال بالنيات», «من غشنا فليس منا»,
+«البيعان بالخيار». Drop words that vary between narrations and common words
+that match everywhere (قال، إن، أن، لا، رسول الله).
 
 ### 2. Find it
 
@@ -52,14 +55,20 @@ and, where those pages carry Shamela's hadith keys, a **takhrij across books**:
 for each key, the books that narrate the same hadith. `max_pages_scanned`
 (default 20, up to 50) widens the scan for keys on common hadith.
 
-If nothing comes back, shorten the fragment, try a variant wording, then:
+**If nothing comes back, if the pages are unrelated, or if they come back
+without hadith keys**, do not stop there. Many collections carry no keys for a
+given hadith, and the hadith search may rank fiqh pages that quote it above
+the collections. Search the fragment as a phrase in the hadith books and read
+those pages:
 
 ```json
-shamela_search {"query": "الأعمال بالنيات", "match": "near", "distance": 3, "scope": {"category_ids": [<hadith categories>]}}
+shamela_search {"query": "من غشنا فليس منا", "match": "phrase", "scope": {"category_ids": [<كتب السنة>, <شروح الحديث>]}}
 ```
 
-(category ids from `shamela_list_categories`). Fiqh and usul books often quote
-hadith without keys; their footnotes frequently contain the editor's printed
+or scope it to the main collections' `book_ids`. If the phrase misses, try
+`match: "near"` with `distance: 3`, then a variant wording. Category ids come
+from `shamela_list_categories`. Fiqh and usul books often quote hadith in
+their own words; their footnotes frequently contain the editor's printed
 takhrij, which `search_in: ["foot"]` targets.
 
 ### 3. List every book that carries it
@@ -86,7 +95,7 @@ Open each main source page with `shamela_read` and record:
 
 - the collection, the chapter (`shamela_get_toc` with `containing_page_id`
   gives the bab, which shows how the compiler understood the hadith),
-  the hadith number if the page prints one, volume and printed page;
+  the hadith number if the page you opened prints it, volume and page;
 - the Companion and the isnad as written;
 - the wording, and where it differs from the other sources (زيادة، نقص،
   تقديم وتأخير);
@@ -94,8 +103,14 @@ Open each main source page with `shamela_read` and record:
   silence, سكوت أبي داود, is not a grading unless you quote a scholar
   interpreting it).
 
+A hadith number seen only in a search snippet is not a citation. Snippets run
+across neighbouring numbered hadith, and the number nearest the matched words
+is often the next or previous hadith. Take the number from the opened page,
+where you can see which number heads the text you quote, or leave it out.
+
 Prioritise: الصحيحان، السنن الأربعة، الموطأ، مسند أحمد، then the other
-musnads, musannafs and later collections. Say which you read.
+musnads, musannafs and later collections. Say which you read; anything you
+mention from a snippet without opening the page, label as unread.
 
 ### 5. Gather gradings, attributed
 
@@ -141,4 +156,21 @@ In the user's language:
 
 If the user asks "is it authentic?" and no grading was found, say exactly that:
 where it is narrated, that you found no grading in the books searched, and that
-a hadith specialist should be consulted. Do not fill the gap.
+a hadith specialist should be consulted. Do not fill the gap, and do not turn
+a list of scholars who cite the hadith into a grading: citing is not grading.
+
+## When the budget is tight
+
+A full takhrij takes 12–20 calls. If the conversation is already long, drop
+in this order and tell the user what was left out:
+
+1. Narrator entries (step 6), unless the user asked about the isnad. Say:
+   "I did not check the narrators."
+2. Later collections beyond the main ones in step 4. Say which collections
+   you did not read.
+3. `shamela_get_citation`: only if every read result you cite shows volume and
+   page; say the references come from the read headers.
+
+Do not drop reading the main sources you cite, and do not drop the search for
+gradings when the user asked whether the hadith is authentic: an answer to that
+question without quoted gradings must say that none were found or checked.
