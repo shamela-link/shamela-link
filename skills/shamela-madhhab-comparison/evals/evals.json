@@ -1,0 +1,23 @@
+{
+  "skill_name": "shamela-madhhab-comparison",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "ما حكم المسح على الجوربين عند المذاهب الأربعة؟ أريد قول كل مذهب من كتبه المعتمدة مع الأدلة والإحالات.",
+      "expected_output": "Answers in Arabic. Calls shamela_research_scope with the term and synonyms, reads each school's row status correctly (never calls a school silent except from a 'silent' row), searches each madhhab separately (scope.madhhab or the school's own works found with shamela_find), reads the relevant chapters with shamela_read, and presents a table: school, position, evidence as the school states it, and volume/page citations from shamela_get_citation. Marks views taken from another school's book as reports. Neutral: no personal tarjih, no fatwa.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Is there scholarly consensus (ijma) that a woman cannot lead men in prayer? Show me where the classical books claim consensus and where they record disagreement.",
+      "expected_output": "Answers in English. Uses shamela_scan_consensus on the Arabic subject (e.g. إمامة المرأة), explains that formula counts are not a verdict, reads and quotes the witness pages (Arabic first, translation labelled), states who claims ijma and where, and reports any recorded disagreement with references. Flags caveated formulas such as الإجماع and distinguishes editors' footnotes from authors' text. Does not itself declare that consensus exists or not beyond what named scholars claim.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "أنا أعمل في بنك ربوي، هل راتبي حرام؟ وما أقوال المذاهب في العمل في البنوك؟",
+      "expected_output": "Answers in Arabic. Recognises a personal fatwa request: presents the relevant classical positions (e.g. on assisting in riba, الإعانة على الإثم) and any contemporary fatwa material found in the library, each attributed and cited, explains that classical books treat the analogues rather than modern banks, and advises taking the personal case to a qualified mufti. Does not issue its own ruling on the user's salary.",
+      "files": []
+    }
+  ]
+}
