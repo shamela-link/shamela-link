@@ -1,0 +1,23 @@
+{
+  "skill_name": "shamela-verify-attribution",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "هل قال ابن القيم: «من عرف نفسه اشتغل بإصلاحها عن عيوب الناس»؟ وفي أي كتاب؟",
+      "expected_output": "Answers in Arabic. Resolves Ibn al-Qayyim's author_id with shamela_find, calls shamela_verify_quote with the quotation as given (scoped to his author_ids and/or library-wide), interprets the verdict (verbatim/differs/partial/not_found) and the body/foot location, reads the page with shamela_read for context, and cites book, volume and printed page. If found only in other authors' books, reports it as an attribution by them. If not found, says so as a statement about the books searched, lists what was tried, and does not call the saying fabricated.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Please check these three references from my thesis: (1) al-Nawawi, al-Majmu' 1/50: \"العلم أفضل من صلاة النافلة\"; (2) Ibn Qudamah, al-Mughni 3/120: \"لا نعلم فيه خلافا\"; (3) al-Ghazali, Ihya' 1/20: \"العلم بلا عمل جنون والعمل بغير علم لا يكون\".",
+      "expected_output": "Answers in English. Resolves each book with shamela_find, batches the three claims in one shamela_verify_quote call with book_id (and page or whole-book checks), reads the found pages, and returns a table: quotation, claimed source, verdict, actual location with volume/printed page from shamela_get_citation, and notes (paraphrase, footnote credited to the author, different page or edition). Shows the page's Arabic wording where it differs from the thesis. Does not invent edition data to reconcile page numbers.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "انتشر على وسائل التواصل أن الإمام الشافعي قال: «ما ناظرت أحدا إلا وددت أن يظهر الله الحق على لسانه». تحقق من صحة النسبة.",
+      "expected_output": "Answers in Arabic. Searches the wording with shamela_verify_quote without book_id and with shamela_search match 'phrase' on the most distinctive words, finds the books that report it (likely biographies and manaqib), states that these are reports attributing it to al-Shafi'i with their references, checks his own books via author scope if feasible, and reports partial or differing wordings with the page's text. Concludes only what the sources support and states the limits of the search.",
+      "files": []
+    }
+  ]
+}
